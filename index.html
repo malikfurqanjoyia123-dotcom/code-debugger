@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="FJ Debugger — Find the bug. Understand it.">
+
+    <title>FJ Debugger</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="logo">FJ</div>
+
+        <div>
+            <h2>FJ DEBUGGER</h2>
+            <span>CODE INTELLIGENCE / BROWSER EDITION</span>
+        </div>
+    </div>
+
+    <nav class="actions">
+
+        <button id="uploadBtn" class="btn">
+            ↑ Upload
+        </button>
+
+        <button id="sampleBtn" class="btn">
+            Sample
+        </button>
+
+        <button id="settingsBtn" class="btn">
+            Settings
+        </button>
+
+        <button id="analyzeBtn" class="btn primary">
+            Analyze ↗
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        01 / DIAGNOSTIC WORKSPACE
+    </div>
+
+    <h1>
+        Find the bug.<br>
+        <span>Understand it.</span>
+    </h1>
+
+    <p>
+        Paste source code, choose its language, and get actionable
+        diagnostics — what is wrong, where it is, why it happens,
+        possible impact, a fix, and the concept behind it.
+    </p>
+
+    <div class="status">
+        <i></i>
+        <span id="statusText">READY — LOCAL ANALYSIS</span>
+    </div>
+
+</section>
+
+
+<section class="workspace">
+
+    <!-- SOURCE PANEL -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <strong>
+                <b></b>
+                SOURCE CODE
+            </strong>
+
+            <div class="tools">
+
+                <select id="languageSelect">
+
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="typescript">TypeScript</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="java">Java</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C++</option>
+                    <option value="csharp">C#</option>
+                    <option value="php">PHP</option>
+                    <option value="go">Go</option>
+                    <option value="rust">Rust</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="kotlin">Kotlin</option>
+                    <option value="swift">Swift</option>
+
+                </select>
+
+                <button id="clearBtn" class="small-btn">
+                    Clear
+                </button>
+
+                <button id="copyBtn" class="small-btn">
+                    Copy
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="editor">
+
+            <div id="lineNumbers" class="line-numbers">
+                1
+            </div>
+
+            <textarea
+                id="codeEditor"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                placeholder="Paste your source code here...
+
+Example:
+
+def calculate(a, b):
+    total = a + b
+    return total / count
+
+print(calculate(10, 2))"
+            ></textarea>
+
+        </div>
+
+
+        <div class="editor-footer">
+
+            <span>
+                ● <span id="fileName">Untitled source</span>
+            </span>
+
+            <span>
+                <span id="lineCount">0 lines</span>
+                ·
+                <span id="charCount">0 chars</span>
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DIAGNOSTICS -->
+
+    <div class="panel diagnostics-panel">
+
+        <div class="panel-header">
+
+            <strong>
+                <b></b>
+                DIAGNOSTICS
+            </strong>
+
+            <button id="reportBtn" class="small-btn">
+                Copy Report
+            </button>
+
+        </div>
+
+
+        <div id="diagnostics" class="diagnostics">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">⌁</div>
+
+                <h3>
+                    Ready to inspect your code
+                </h3>
+
+                <p>
+                    Run ANALYZE to generate diagnostics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div>
+        <label>ERRORS</label>
+        <strong id="errorCount">0</strong>
+    </div>
+
+    <div>
+        <label>WARNINGS</label>
+        <strong id="warningCount">0</strong>
+    </div>
+
+    <div>
+        <label>INSIGHTS</label>
+        <strong id="insightCount">0</strong>
+    </div>
+
+    <div>
+        <label>LINES</label>
+        <strong id="totalLines">0</strong>
+    </div>
+
+</section>
+
+
+<!-- LEARNING -->
+
+<section class="info-grid">
+
+    <div class="info-panel">
+
+        <small>LEARN</small>
+
+        <h2>
+            How FJ Debugger thinks
+        </h2>
+
+        <p>
+            FJ Debugger doesn't only point at a broken line.
+            It explains what happened, why it happened, what
+            effect it may have and what programming concept
+            you should understand.
+        </p>
+
+        <div class="flow">
+            <span>WHAT</span>
+            →
+            <span>WHERE</span>
+            →
+            <span>WHY</span>
+            →
+            <span>IMPACT</span>
+            →
+            <span>FIX</span>
+            →
+            <span>LEARN</span>
+        </div>
+
+    </div>
+
+
+    <div class="info-panel">
+
+        <small>PRIVACY</small>
+
+        <h2>
+            Your code stays here.
+        </h2>
+
+        <p>
+            Source code is analyzed locally inside your browser.
+            FJ Debugger does not execute your code, upload it
+            to a server, or require an AI API.
+        </p>
+
+        <div class="flow">
+            <span>LOCAL</span>
+            +
+            <span>PRIVATE</span>
+            +
+            <span>NO API</span>
+            +
+            <span>NO EXECUTION</span>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    FJ DEBUGGER · BROWSER EDITION · LOCAL STATIC ANALYSIS
+</footer>
+
+
+<input
+    type="file"
+    id="fileInput"
+    hidden
+    accept=".py,.js,.ts,.html,.htm,.css,.java,.c,.cpp,.cc,.cs,.php,.go,.rs,.rb,.kt,.swift"
+>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
